@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson & Quiz: Tag Questions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Crimson+Text:wght@400;600;700&display=swap');
+        
+        body {
+            font-family: 'Crimson Text', 'Times New Roman', Times, serif;
+            background-color: #fdf2f8; /* Light pink background */
+            color: #831843; /* Dark pink text */
+        }
+
+        .main-container {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            border: 5px solid #fbcfe8; /* Lighter pink border */
+        }
+
+        .nav-btn {
+            background: linear-gradient(45deg, #ec4899, #f472b6);
+            color: white;
+            font-size: 1.25rem;
+            font-weight: 700;
+            padding: 0.8rem 2rem;
+            border-radius: 9999px;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 15px rgba(236, 72, 153, 0.4);
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(236, 72, 153, 0.5);
+        }
+
+        .section-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid #f9a8d4;
+            color: #9d174d;
+        }
+
+        .lesson-card, .question-card {
+            background-color: #fce7f3;
+            border-left: 5px solid #f472b6;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+        }
+
+        .example {
+            background-color: white;
+            padding: 1rem;
+            border-radius: 8px;
+            border: 2px dashed #fbcfe8;
+            margin-top: 1rem;
+            font-size: 1.1rem;
+        }
+
+        /* Quiz Specific Styles */
+        .timer {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #9d174d;
+            background-color: #fce7f3;
+            padding: 0.5rem 1.5rem;
+            border-radius: 9999px;
+            border: 2px solid #f9a8d4;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .option-label {
+            display: block;
+            background-color: #ffffff;
+            padding: 1rem;
+            border: 2px solid #fce7f3;
+            border-radius: 10px;
+            margin-bottom: 0.75rem;
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+        }
+
+        .option-label:hover {
+            border-color: #ec4899;
+            background-color: #fdf2f8;
+        }
+
+        input[type="radio"]:checked + .option-label {
+            background-color: #fce7f3;
+            border-color: #ec4899;
+            font-weight: 600;
+            box-shadow: 0 0 10px rgba(236, 72, 153, 0.3);
+        }
+        
+        input[type="radio"] { display: none; }
+
+        .matching-select {
+            padding: 0.75rem; border-radius: 8px; border: 2px solid #fce7f3; width: 100%; background-color: white;
+        }
+        
+        .report-card {
+             background-color: #ffffff; border: 5px solid #f472b6; border-radius: 20px; padding: 2.5rem; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+    </style>
+</head>
+<body class="p-4">
+
+    <div class="main-container">
+
+        <!-- Navigation -->
+        <div id="navigation" class="text-center mb-8">
+            <h1 class="text-4xl font-bold text-pink-800 mb-2">Tag Questions Learning Pack</h1>
+            <p class="text-lg text-pink-600 mb-6">ชุดบทเรียนและแบบทดสอบ Tag Questions</p>
+            <div class="flex justify-center gap-4">
+                <button id="lessonBtn" class="nav-btn" onclick="showLesson()">📖 Read Lesson / อ่านบทเรียน</button>
+                <button id="quizBtn" class="nav-btn" onclick="startQuiz()">✏️ Start Quiz / เริ่มทำข้อสอบ</button>
+            </div>
+        </div>
+
+        <!-- Lesson Container -->
+        <div id="lesson-container">
+            <h2 class="section-title">🎓 Study Note: What are Tag Questions?</h2>
+            <div class="lesson-card">
+                <p>Tag questions are short questions added to the end of a statement. We use them to ask for confirmation (to check if something is true) or to ask for agreement. 🤔<br/>Tag questions คือคำถามสั้นๆ ที่ต่อท้ายประโยคบอกเล่า เราใช้เพื่อยืนยันความจริง หรือเพื่อขอความเห็นด้วย</p>
+            </div>
+
+            <h3 class="text-2xl font-bold text-pink-700 mt-6 mb-3">Golden Rules 📜 กฎทองคำ</h3>
+
+            <!-- Rule 1 -->
+            <div class="lesson-card">
+                <h4 class="text-xl font-semibold mb-2">Rule 1: Positive Statement 👍 ➡️ Negative Tag 👎</h4>
+                <p>If the main sentence is positive, the tag question must be negative.<br/>ถ้าประโยคหลักเป็นบอกเล่า (Positive) ส่วนที่เป็น Tag question จะต้องเป็นปฏิเสธ (Negative)</p>
+                <div class="example">
+                    <p>It <strong>is</strong> sunny today, <strong>isn't</strong> it? ☀️</p>
+                    <p><em>(วันนี้อากาศดี, ใช่ไหม)</em></p>
+                </div>
+            </div>
+
+            <!-- Rule 2 -->
+            <div class="lesson-card">
+                <h4 class="text-xl font-semibold mb-2">Rule 2: Negative Statement 👎 ➡️ Positive Tag 👍</h4>
+                <p>If the main sentence is negative, the tag question must be positive.<br/>ถ้าประโยคหลักเป็นปฏิเสธ (Negative) ส่วนที่เป็น Tag question จะต้องเป็นบอกเล่า (Positive)</p>
+                <div class="example">
+                    <p>You <strong>aren't</strong> tired, <strong>are</strong> you? 쌩쌩</p>
+                    <p><em>(คุณไม่เหนื่อย, ใช่ไหม)</em></p>
+                </div>
+            </div>
+            
+            <!-- Rule 3 -->
+            <div class="lesson-card">
+                <h4 class="text-xl font-semibold mb-2">Rule 3: Match the Verb 🤝 กริยาต้องสอดคล้องกัน</h4>
+                <p>The verb in the tag must match the helping verb (is, am, are, was, were, have, will, can, etc.) in the statement. If there's no helping verb (like in simple present/past), use a form of "do".<br/>กริยาใน tag ต้องเป็นตัวเดียวกับกริยาช่วยในประโยคหลัก ถ้าไม่มีกริยาช่วย ให้ใช้ Verb to do (do, does, did) แทน</p>
+                <div class="example">
+                    <p>She <strong>can</strong> swim, <strong>can't</strong> she? 🏊‍♀️</p>
+                    <p>You <strong>like</strong> pizza, <strong>don't</strong> you? 🍕 (Use 'do' for simple present)</p>
+                    <p>He <strong>went</strong> home, <strong>didn't</strong> he? 🚶‍♂️ (Use 'did' for simple past)</p>
+                </div>
+            </div>
+            
+            <!-- Rule 4 -->
+            <div class="lesson-card">
+                <h4 class="text-xl font-semibold mb-2">Rule 4: Always Use Pronouns 🙋‍♀️🙋‍♂️ ใช้สรรพนามเสมอ</h4>
+                <p>The subject of the tag question must always be a pronoun (I, you, he, she, it, we, they).<br/>ประธานใน tag question ต้องเป็นคำสรรพนามเสมอ</p>
+                <div class="example">
+                    <p><strong>Lisa</strong> is a singer, isn't <strong>she</strong>? (NOT isn't Lisa?)</p>
+                    <p>The <strong>cats</strong> are sleeping, aren't <strong>they</strong>? (NOT aren't the cats?)</p>
+                </div>
+            </div>
+
+            <h3 class="text-2xl font-bold text-pink-700 mt-6 mb-3">Special Cases for Olympiad! 🏆 กรณีพิเศษสำหรับโอลิมปิก!</h3>
+            <div class="lesson-card">
+                <p>✨ <strong>I am</strong> ➡️ The tag is <strong>aren't I?</strong> (This is a very tricky one!)<br/>ประโยคที่ขึ้นต้นด้วย I am จะใช้ tag ว่า aren't I?</p>
+                <div class="example"><p><strong>I am</strong> clever, <strong>aren't I?</strong> 🧠</p></div>
+
+                <p class="mt-4">✨ <strong>Let's...</strong> ➡️ The tag is <strong>shall we?</strong><br/>ประโยคที่ขึ้นต้นด้วย Let's... จะใช้ tag ว่า shall we?</p>
+                <div class="example"><p><strong>Let's</strong> go to the park, <strong>shall we?</strong> 🌳</p></div>
+
+                <p class="mt-4">✨ <strong>Commands (Imperative)</strong> ➡️ The tag is <strong>will you?</strong> or <strong>won't you?</strong><br/>ประโยคคำสั่ง จะใช้ tag ว่า will you? หรือ won't you?</p>
+                <div class="example"><p><strong>Open</strong> the window, <strong>will you?</strong> 🪟</p></div>
+            </div>
+        </div>
+
+        <!-- Quiz Container -->
+        <div id="quiz-container" class="hidden">
+            <div class="flex flex-col sm:flex-row justify-between items-center mb-8">
+                <div>
+                    <h1 class="text-4xl font-bold text-pink-800">Tag Questions Quiz</h1>
+                    <p class="text-lg text-pink-600">แบบทดสอบ Tag Questions</p>
+                </div>
+                <div id="timer-container" class="timer mt-4 sm:mt-0">
+                    <span id="time">15:00</span>
+                </div>
+            </div>
+            <form id="quiz-form">
+                <!-- Part 1 -->
+                <h2 class="section-title">Part 1: Facts (5 Questions)</h2>
+                <div class="question-card">
+                    <p class="text-lg font-semibold mb-3">1. A positive statement should be followed by... <br/>(ประโยคบอกเล่า ควรตามด้วย...)</p>
+                    <input type="radio" name="q1" id="q1a1" value="a"><label for="q1a1" class="option-label">a positive tag 👍</label>
+                    <input type="radio" name="q1" id="q1a2" value="b"><label for="q1a2" class="option-label">a negative tag 👎</label>
+                </div>
+                <div class="question-card">
+                     <p class="text-lg font-semibold mb-3">2. "They aren't listening, ___ they?" The correct tag is...<br/>(แท็กที่ถูกต้องคือ...)</p>
+                    <input type="radio" name="q2" id="q2a1" value="a"><label for="q2a1" class="option-label">are</label>
+                    <input type="radio" name="q2" id="q2a2" value="b"><label for="q2a2" class="option-label">aren't</label>
+                    <input type="radio" name="q2" id="q2a3" value="c"><label for="q2a3" class="option-label">do</label>
+                </div>
+                <div class="question-card">
+                    <p class="text-lg font-semibold mb-3">3. "You like ice cream, ___ you?" The sentence has no helping verb, so we use...<br/>(ประโยคนี้ไม่มีกริยาช่วย ดังนั้นเราใช้...)</p>
+                    <input type="radio" name="q3" id="q3a1" value="a"><label for="q3a1" class="option-label">like not</label>
+                    <input type="radio" name="q3" id="q3a2" value="b"><label for="q3a2" class="option-label">are</label>
+                    <input type="radio" name="q3" id="q3a3" value="c"><label for="q3a3" class="option-label">don't</label>
+                </div>
+                <div class="question-card">
+                    <p class="text-lg font-semibold mb-3">4. The subject of a tag question must be a...<br/>(ประธานของ tag question ต้องเป็น...)</p>
+                    <input type="radio" name="q4" id="q4a1" value="a"><label for="q4a1" class="option-label">noun (คำนาม)</label>
+                    <input type="radio" name="q4" id="q4a2" value="b"><label for="q4a2" class="option-label">pronoun (คำสรรพนาม)</label>
+                </div>
+                <div class="question-card">
+                    <p class="text-lg font-semibold mb-3">5. The special tag for a sentence starting with "Let's" is...<br/>(แท็กพิเศษสำหรับประโยคที่ขึ้นต้นด้วย "Let's" คือ...)</p>
+                    <input type="radio" name="q5" id="q5a1" value="a"><label for="q5a1" class="option-label">will you?</label>
+                    <input type="radio" name="q5" id="q5a2" value="b"><label for="q5a2" class="option-label">shall we?</label>
+                    <input type="radio" name="q5" id="q5a3" value="c"><label for="q5a3" class="option-label">aren't I?</label>
+                </div>
+
+                <!-- Part 2 -->
+                <h2 class="section-title">Part 2: True or False (5 Questions)</h2>
+                <div class="question-card">
+                    <p class="text-lg font-semibold mb-3">6. "He is happy, is he?" is a correct tag question.</p>
+                    <input type="radio" name="q6" id="q6a1" value="true"><label for="q6a1" class="option-label">True (จริง)</label>
+                    <input type="radio" name="q6" id="q6a2" value="false"><label for="q6a2" class="option-label">False (เท็จ)</label>
+                </div>
+                 <div class="question-card">
+                    <p class="text-lg font-semibold mb-3">7. The tag question for "I am smart" is "am't I?".</p>
+                    <input type="radio" name="q7" id="q7a1" value="true"><label for="q7a1" class="option-label">True (จริง)</label>
+                    <input type="radio" name="q7" id="q7a2" value="false"><label for="q7a2" class="option-label">False (เท็จ)</label>
+                </div>
+                 <div class="question-card">
+                    <p class="text-lg font-semibold mb-3">8. "The dog is cute, isn't it?" is correct.</p>
+                    <input type="radio" name="q8" id="q8a1" value="true"><label for="q8a1" class="option-label">True (จริง)</label>
+                    <input type="radio" name="q8" id="q8a2" value="false"><label for="q8a2" class="option-label">False (เท็จ)</label>
+                </div>
+                 <div class="question-card">
+                    <p class="text-lg font-semibold mb-3">9. For the sentence "Close the door," the tag can be "will you?".</p>
+                    <input type="radio" name="q9" id="q9a1" value="true"><label for="q9a1" class="option-label">True (จริง)</label>
+                    <input type="radio" name="q9" id="q9a2" value="false"><label for="q9a2" class="option-label">False (เท็จ)</label>
+                </div>
+                 <div class="question-card">
+                    <p class="text-lg font-semibold mb-3">10. "She goes to school, doesn't she?" is correct.</p>
+                    <input type="radio" name="q10" id="q10a1" value="true"><label for="q10a1" class="option-label">True (จริง)</label>
+                    <input type="radio" name="q10" id="q10a2" value="false"><label for="q10a2" class="option-label">False (เท็จ)</label>
+                </div>
+
+                <!-- Part 3 -->
+                <h2 class="section-title">Part 3: Matching (5 Questions)</h2>
+                 <div class="question-card">
+                     <p class="text-lg font-semibold mb-3">Match each statement with its correct tag.<br/>(จับคู่ประโยคกับแท็กที่ถูกต้อง)</p>
+                     <div class="space-y-4">
+                        <div class="grid grid-cols-2 items-center gap-4"><label for="q11" class="font-semibold text-lg">11. It's a beautiful day,</label><select id="q11" name="q11" class="matching-select"><option value="">Select tag...</option><option value="a">have you?</option><option value="b">isn't it?</option><option value="c">doesn't he?</option></select></div>
+                        <div class="grid grid-cols-2 items-center gap-4"><label for="q12" class="font-semibold text-lg">12. You haven't seen this movie,</label><select id="q12" name="q12" class="matching-select"><option value="">Select tag...</option><option value="a">have you?</option><option value="b">haven't you?</option><option value="c">did you?</option></select></div>
+                        <div class="grid grid-cols-2 items-center gap-4"><label for="q13" class="font-semibold text-lg">13. He plays the guitar,</label><select id="q13" name="q13" class="matching-select"><option value="">Select tag...</option><option value="a">does he?</option><option value="b">plays he?</option><option value="c">doesn't he?</option></select></div>
+                        <div class="grid grid-cols-2 items-center gap-4"><label for="q14" class="font-semibold text-lg">14. We should leave now,</label><select id="q14" name="q14" class="matching-select"><option value="">Select tag...</option><option value="a">should we?</option><option value="b">shouldn't we?</option><option value="c">won't we?</option></select></div>
+                        <div class="grid grid-cols-2 items-center gap-4"><label for="q15" class="font-semibold text-lg">15. They were not happy,</label><select id="q15" name="q15" class="matching-select"><option value="">Select tag...</option><option value="a">were they?</option><option value="b">weren't they?</option><option value="c">did they?</option></select></div>
+                     </div>
+                </div>
+
+                <!-- Part 4 -->
+                <h2 class="section-title">Part 4: Context (5 Questions)</h2>
+                <p class="mb-4">Choose the correct tag to complete the sentence.<br/>(เลือกแท็กที่ถูกต้องเพื่อเติมประโยคให้สมบูรณ์)</p>
+                <div class="question-card">
+                    <p class="text-lg font-semibold mb-3">16. The children are playing outside, ______?</p>
+                    <input type="radio" name="q16" id="q16a1" value="a"><label for="q16a1" class="option-label">are they</label>
+                    <input type="radio" name="q16" id="q16a2" value="b"><label for="q16a2" class="option-label">aren't they</label>
+                    <input type="radio" name="q16" id="q16a3" value="c"><label for="q16a3" class="option-label">don't they</label>
+                </div>
+                <div class="question-card">
+                    <p class="text-lg font-semibold mb-3">17. She didn't finish her homework, ______?</p>
+                    <input type="radio" name="q17" id="q17a1" value="a"><label for="q17a1" class="option-label">did she</label>
+                    <input type="radio" name="q17" id="q17a2" value="b"><label for="q17a2" class="option-label">didn't she</label>
+                    <input type="radio" name="q17" id="q17a3" value="c"><label for="q17a3" class="option-label">does she</label>
+                </div>
+                <div class="question-card">
+                    <p class="text-lg font-semibold mb-3">18. I am your best friend, ______?</p>
+                    <input type="radio" name="q18" id="q18a1" value="a"><label for="q18a1" class="option-label">am I not</label>
+                    <input type="radio" name="q18" id="q18a2" value="b"><label for="q18a2" class="option-label">am't I</label>
+                    <input type="radio" name="q18" id="q18a3" value="c"><label for="q18a3" class="option-label">aren't I</label>
+                </div>
+                 <div class="question-card">
+                    <p class="text-lg font-semibold mb-3">19. You will be there, ______?</p>
+                    <input type="radio" name="q19" id="q19a1" value="a"><label for="q19a1" class="option-label">will you</label>
+                    <input type="radio" name="q19" id="q19a2" value="b"><label for="q19a2" class="option-label">won't you</label>
+                    <input type="radio" name="q19" id="q19a3" value="c"><label for="q19a3" class="option-label">are you</label>
+                </div>
+                 <div class="question-card">
+                    <p class="text-lg font-semibold mb-3">20. Let's eat pizza for dinner, ______?</p>
+                    <input type="radio" name="q20" id="q20a1" value="a"><label for="q20a1" class="option-label">do we</label>
+                    <input type="radio" name="q20" id="q20a2" value="b"><label for="q20a2" class="option-label">don't we</label>
+                    <input type="radio" name="q20" id="q20a3" value="c"><label for="q20a3" class="option-label">shall we</label>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="text-center mt-8">
+                    <button type="submit" class="nav-btn">Submit Exam / ส่งข้อสอบ</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Results Container -->
+        <div id="results-container" class="hidden">
+            <div class="report-card text-center">
+                <h1 class="text-4xl font-bold text-pink-800 mb-4">Quiz Complete! 🎉</h1>
+                <p class="text-2xl font-semibold text-pink-600 mb-2">Your Score / คะแนนของคุณ:</p>
+                <p id="score" class="text-6xl font-bold text-pink-800 mb-8">0 / 20</p>
+                <div class="text-left grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h2 class="section-title">Analysis / ผลการวิเคราะห์</h2>
+                        <div id="strengths" class="mb-6"><h3 class="text-xl font-bold text-green-700 mb-2">✅ Strengths / จุดแข็ง</h3><ul class="list-disc list-inside space-y-1 text-gray-700"></ul></div>
+                        <div id="weaknesses"><h3 class="text-xl font-bold text-red-700 mb-2">⚠️ Weaknesses / จุดอ่อน</h3><ul class="list-disc list-inside space-y-1 text-gray-700"></ul></div>
+                    </div>
+                    <div>
+                        <h2 class="section-title">3-Month Study Plan / แผนการเรียน 3 เดือน</h2>
+                        <div id="study-plan" class="space-y-4 text-gray-700"></div>
+                    </div>
+                </div>
+                 <button class="nav-btn mt-8" onclick="showLesson()">Review Lesson / ทบทวนบทเรียน</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const lessonContainer = document.getElementById('lesson-container');
+        const quizContainer = document.getElementById('quiz-container');
+        const resultsContainer = document.getElementById('results-container');
+        const navigation = document.getElementById('navigation');
+        const quizForm = document.getElementById('quiz-form');
+        const timeEl = document.getElementById('time');
+
+        const correctAnswers = {
+            q1: 'b', q2: 'a', q3: 'c', q4: 'b', q5: 'b',
+            q6: 'false', q7: 'false', q8: 'true', q9: 'true', q10: 'true',
+            q11: 'b', q12: 'a', q13: 'c', q14: 'b', q15: 'a',
+            q16: 'b', q17: 'a', q18: 'c', q19: 'b', q20: 'c'
+        };
+
+        const sectionQuestions = {
+            facts: ['q1', 'q2', 'q3', 'q4', 'q5'],
+            trueFalse: ['q6', 'q7', 'q8', 'q9', 'q10'],
+            matching: ['q11', 'q12', 'q13', 'q14', 'q15'],
+            context: ['q16', 'q17', 'q18', 'q19', 'q20']
+        };
+
+        let timeLeft = 15 * 60;
+        let timerInterval;
+
+        function showLesson() {
+            lessonContainer.classList.remove('hidden');
+            quizContainer.classList.add('hidden');
+            resultsContainer.classList.add('hidden');
+            navigation.classList.remove('hidden');
+        }
+
+        function startQuiz() {
+            lessonContainer.classList.add('hidden');
+            quizContainer.classList.remove('hidden');
+            resultsContainer.classList.add('hidden');
+            navigation.classList.add('hidden');
+            
+            clearInterval(timerInterval);
+            timeLeft = 15 * 60;
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                const minutes = Math.floor(timeLeft / 60);
+                const seconds = timeLeft % 60;
+                timeEl.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                
+                if (timeLeft <= 30) {
+                    document.getElementById('timer-container').style.backgroundColor = '#fee2e2';
+                    document.getElementById('timer-container').style.color = '#b91c1c';
+                    document.getElementById('timer-container').style.borderColor = '#fca5a5';
+                }
+
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    calculateScore();
+                }
+            }, 1000);
+        }
+        
+        quizForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            calculateScore();
+        });
+
+        function calculateScore() {
+            clearInterval(timerInterval);
+            const formData = new FormData(quizForm);
+            let score = 0;
+            const sectionScores = { facts: 0, trueFalse: 0, matching: 0, context: 0 };
+
+            for (let i = 1; i <= 20; i++) {
+                const q = `q${i}`;
+                if (formData.get(q) === correctAnswers[q]) {
+                    score++;
+                    if (sectionQuestions.facts.includes(q)) sectionScores.facts++;
+                    if (sectionQuestions.trueFalse.includes(q)) sectionScores.trueFalse++;
+                    if (sectionQuestions.matching.includes(q)) sectionScores.matching++;
+                    if (sectionQuestions.context.includes(q)) sectionScores.context++;
+                }
+            }
+            displayResults(score, sectionScores);
+        }
+
+        function displayResults(score, sectionScores) {
+            quizContainer.classList.add('hidden');
+            resultsContainer.classList.remove('hidden');
+            document.getElementById('score').textContent = `${score} / 20`;
+            
+            const strengthsList = document.querySelector('#strengths ul');
+            const weaknessesList = document.querySelector('#weaknesses ul');
+            strengthsList.innerHTML = '';
+            weaknessesList.innerHTML = '';
+
+            const sectionNames = {
+                facts: "Understanding Rules / ความเข้าใจกฎ",
+                trueFalse: "Applying Rules / การประยุกต์ใช้กฎ",
+                matching: "Matching Statements & Tags / การจับคู่ประโยคและแท็ก",
+                context: "Using in Context / การใช้ในบริบท (รวมถึงกรณีพิเศษ)"
+            };
+            
+            let weakAreas = [];
+            for (const section in sectionScores) {
+                const percentage = (sectionScores[section] / 5) * 100;
+                const li = document.createElement('li');
+                li.textContent = `${sectionNames[section]} (${sectionScores[section]}/5)`;
+
+                if (percentage >= 80) {
+                    strengthsList.appendChild(li);
+                } else {
+                    weaknessesList.appendChild(li);
+                    weakAreas.push(section);
+                }
+            }
+             if (strengthsList.children.length === 0) strengthsList.innerHTML = '<li>Keep practicing to build your strengths! (ฝึกฝนต่อไปเพื่อสร้างจุดแข็งนะ!)</li>';
+             if (weaknessesList.children.length === 0) weaknessesList.innerHTML = '<li>Excellent work! No major weaknesses found. (ยอดเยี่ยมมาก! ไม่พบจุดอ่อนที่สำคัญ)</li>';
+            
+            generateStudyPlan(weakAreas);
+        }
+
+        function generateStudyPlan(weakAreas) {
+            const planContainer = document.getElementById('study-plan');
+            let planHTML = '';
+
+            planHTML += `<div class="mb-4">
+                <h4 class="font-bold text-pink-700">📅 Month 1: Master the Rules / เดือนที่ 1: เข้าใจกฎให้แม่นยำ</h4>
+                <p>Read the Study Note again. Make your own summary chart with the 4 golden rules and the 3 special cases. (อ่าน Study Note อีกครั้ง ทำตารางสรุปกฎทอง 4 ข้อและกรณีพิเศษ 3 ข้อด้วยตัวเอง)</p>`;
+            if(weakAreas.includes('facts') || weakAreas.includes('trueFalse')){
+                planHTML += `<p class="mt-1 text-sm text-red-600"><strong>Focus Area:</strong> Pay close attention to the positive/negative rule and the special case for "I am". (<strong>จุดที่ต้องเน้น:</strong> ให้ความสำคัญกับกฎ Positive/Negative และกรณีพิเศษของ "I am")</p>`;
+            }
+            planHTML += `</div>`;
+            
+            planHTML += `<div class="mb-4">
+                <h4 class="font-bold text-pink-700">📅 Month 2: Build Sentences / เดือนที่ 2: สร้างประโยค</h4>
+                <p>Practice writing 10 tag question sentences every week. Mix them up: use different verbs, different subjects, and include the special cases. (ฝึกเขียนประโยค tag question 10 ประโยคทุกสัปดาห์ ใช้กริยาและประธานที่หลากหลาย และรวมกรณีพิเศษเข้าไปด้วย)</p>`;
+            if(weakAreas.includes('matching') || weakAreas.includes('context')){
+                planHTML += `<p class="mt-1 text-sm text-red-600"><strong>Focus Area:</strong> Find online quizzes to practice choosing the correct tag. This will help you get faster! (<strong>จุดที่ต้องเน้น:</strong> หาควิซออนไลน์เพื่อฝึกเลือกแท็กที่ถูกต้อง จะช่วยให้ทำข้อสอบได้เร็วขึ้น!)</p>`;
+            }
+            planHTML += `</div>`;
+
+            planHTML += `<div>
+                <h4 class="font-bold text-pink-700">📅 Month 3: Olympiad Challenge / เดือนที่ 3: ท้าทายโจทย์โอลิมปิก</h4>
+                <p>Look for past Olympiad papers (Grade 4-5 level). Find all the tag questions and solve them. Try to speak using tag questions in daily English conversations. (หาข้อสอบโอลิมปิกเก่าๆ (ระดับ ป.4-5) ค้นหาโจทย์ tag questions ทั้งหมดแล้วลองทำ พยายามใช้ tag questions ในการสนทนาภาษาอังกฤษในชีวิตประจำวัน)</p>
+            </div>`;
+
+            planContainer.innerHTML = planHTML;
+        }
+
+    </script>
+</body>
+</html>
